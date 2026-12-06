@@ -1,10 +1,12 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>com.github.runeflobakk</groupId>
-        <artifactId>record-matcher-parent</artifactId>
+        <artifactId>type-companions</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
@@ -12,12 +14,15 @@
         <maven>${maven.target.minimum.version}</maven>
     </prerequisites>
 
-    <modelVersion>4.0.0</modelVersion>
-    <artifactId>record-matcher-maven-plugin</artifactId>
+    <artifactId>type-companions-maven-plugin</artifactId>
     <packaging>maven-plugin</packaging>
 
-    <name>Record Matcher Generator Maven Plugin</name>
-    <description>Maven plugin for generating Hamcrest matchers for Java records</description>
+    <name>Type Companions Maven Plugin</name>
+    <description>
+        Maven plugin for generating companions for your types, currently with built-in support
+        for generating Hamcrest matchers for Java records, and also supports extensions with
+        custom code generators.
+    </description>
 
     <properties>
         <maven.plugin-tools.version>3.16.0</maven.plugin-tools.version>
@@ -45,18 +50,33 @@
         </dependency>
         <dependency>
             <groupId>com.github.runeflobakk</groupId>
-            <artifactId>record-matcher-codegenerator</artifactId>
+            <artifactId>type-companions-generator-spi</artifactId>
             <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.runeflobakk</groupId>
+            <artifactId>record-matcher-generator</artifactId>
+            <version>${project.version}</version>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>2.0.20</version>
         </dependency>
         <dependency>
             <groupId>org.burningwave</groupId>
             <artifactId>core</artifactId>
             <version>12.67.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.quicktheories</groupId>
+            <artifactId>quicktheories</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
